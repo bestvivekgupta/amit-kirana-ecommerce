@@ -3,12 +3,15 @@ import {
   getCategories,
   createCategory,
   deleteCategory,
+  updateCategory,
 } from "../../services/categoryService";
+
 
 const Categories = () => {
   const [name, setName] = useState("");
   const [categories, setCategories] = useState([]);
   const [loading, setLoading] = useState(false);
+  const [editId, setEditId] = useState(null);
 
   // ===========================
   // Get Categories
@@ -35,13 +38,20 @@ const Categories = () => {
     try {
       setLoading(true);
 
-      await createCategory({
+      const data = {
         name,
         slug: name.toLowerCase().replace(/\s+/g, "-"),
         image: "",
-      });
+      };
+
+      if (editId) {
+        await updateCategory(editId, data);
+      } else {
+        await createCategory(data);
+      }
 
       setName("");
+      setEditId(null);
 
       fetchCategories();
     } catch (error) {
@@ -50,7 +60,6 @@ const Categories = () => {
       setLoading(false);
     }
   };
-
   const handleDelete = async (id) => {
 
     const confirmDelete = window.confirm(
@@ -73,6 +82,11 @@ const Categories = () => {
 
     }
 
+  };
+
+  const handleCancel = () => {
+    setEditId(null);
+    setName("");
   };
   return (
     <div>
@@ -100,13 +114,30 @@ const Categories = () => {
             className="border rounded-xl px-4 py-3 outline-none focus:border-green-600"
           />
 
-          <button
-            onClick={handleSubmit}
-            disabled={loading}
-            className="bg-green-600 hover:bg-green-700 text-white rounded-xl px-6 py-3 font-semibold"
-          >
-            {loading ? "Saving..." : "Add Category"}
-          </button>
+          <div className="flex gap-3">
+
+            <button
+              onClick={handleSubmit}
+              disabled={loading}
+              className="bg-green-600 hover:bg-green-700 text-white rounded-xl px-6 py-3 font-semibold"
+            >
+              {loading
+                ? "Saving..."
+                : editId
+                  ? "Update Category"
+                  : "Add Category"}
+            </button>
+
+            {editId && (
+              <button
+                onClick={handleCancel}
+                className="bg-gray-500 hover:bg-gray-600 text-white rounded-xl px-6 py-3"
+              >
+                Cancel
+              </button>
+            )}
+
+          </div>
 
         </div>
 
@@ -175,10 +206,14 @@ const Categories = () => {
 
                     <div className="flex justify-center gap-3">
 
-                      <button className="bg-blue-600 text-white px-4 py-2 rounded-lg">
-
+                      <button
+                        onClick={() => {
+                          setEditId(item._id);
+                          setName(item.name);
+                        }}
+                        className="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg"
+                      >
                         Edit
-
                       </button>
 
                       <button

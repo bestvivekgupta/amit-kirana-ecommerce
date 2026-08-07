@@ -19,6 +19,9 @@ import Categories from "./admin/pages/Categories";
 import Products from "./admin/pages/Products";
 import AddProduct from "./admin/pages/AddProduct";
 
+import Login from "./admin/pages/Login";
+import ProtectedRoute from "./components/ProtectedRoute";
+
 function App() {
   return (
     <Routes>
@@ -35,7 +38,18 @@ function App() {
 
       {/* ================= Admin Routes ================= */}
 
-      <Route path="/admin" element={<AdminLayout />}>
+      {/* Admin Login */}
+      <Route path="/admin/login" element={<Login />} />
+
+      {/* Admin Dashboard */}
+      <Route
+        path="/admin"
+        element={
+          <ProtectedRoute>
+            <AdminLayout />
+          </ProtectedRoute>
+        }
+      >
         <Route index element={<Dashboard />} />
         <Route path="categories" element={<Categories />} />
         <Route path="products" element={<Products />} />

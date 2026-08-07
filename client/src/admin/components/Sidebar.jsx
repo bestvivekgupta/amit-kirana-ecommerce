@@ -8,9 +8,18 @@ import {
   FiLogOut,
 } from "react-icons/fi";
 
-import { Link, NavLink } from "react-router-dom";
+import { Link, NavLink, useNavigate } from "react-router-dom";
 
 const Sidebar = () => {
+
+  const navigate = useNavigate();
+
+  const handleLogout = () => {
+    localStorage.removeItem("token");
+    localStorage.removeItem("user");
+
+    navigate("/admin/login");
+  };
   const menus = [
     {
       name: "Dashboard",
@@ -66,10 +75,9 @@ const Sidebar = () => {
             key={menu.path}
             to={menu.path}
             className={({ isActive }) =>
-              `flex items-center gap-3 px-4 py-3 rounded-lg transition ${
-                isActive
-                  ? "bg-white text-green-700"
-                  : "hover:bg-green-600"
+              `flex items-center gap-3 px-4 py-3 rounded-lg transition ${isActive
+                ? "bg-white text-green-700"
+                : "hover:bg-green-600"
               }`
             }
           >
@@ -83,12 +91,12 @@ const Sidebar = () => {
 
       <div className="absolute bottom-5 w-64 px-4">
 
-        <button className="flex items-center gap-3 w-full px-4 py-3 rounded-lg hover:bg-red-600 transition">
-
+        <button
+          onClick={handleLogout}
+          className="flex items-center gap-3 w-full px-4 py-3 rounded-lg hover:bg-red-600 transition"
+        >
           <FiLogOut />
-
           Logout
-
         </button>
 
       </div>
