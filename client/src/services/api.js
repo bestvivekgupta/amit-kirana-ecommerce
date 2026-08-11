@@ -1,27 +1,24 @@
 import axios from "axios";
 
 const API = axios.create({
-  baseURL: "https://amit-kirana-ecommerce.onrender.com/api",
+  baseURL:"https://amit-kirana-ecommerce.onrender.com/api",
 });
 
-
-// Automatically add token
 API.interceptors.request.use(
-  (config) => {
+(config)=>{
 
-    const token = localStorage.getItem("token");
+const token = localStorage.getItem("token");
 
-    if (token) {
-      config.headers.Authorization = `Bearer ${token}`;
-    }
+if(token){
+  config.headers.Authorization = `Bearer ${token}`;
+}
 
-    return config;
+return config;
 
-  },
-  (error) => {
-    return Promise.reject(error);
-  }
+},
+(error)=>{
+return Promise.reject(error);
+}
 );
-
 
 export default API;
