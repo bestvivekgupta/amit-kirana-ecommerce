@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { loginAdmin } from "../../services/authService";
+import { Link } from "react-router-dom";
 
 const Login = () => {
   const navigate = useNavigate();
@@ -24,6 +25,7 @@ const Login = () => {
 
     try {
       setLoading(true);
+      
 
       const res = await loginAdmin(formData);
 
@@ -107,6 +109,24 @@ const Login = () => {
           </button>
 
         </form>
+        <div className="mt-6 text-center space-y-3">
+
+  <Link
+    to="/"
+    className="block text-green-600 hover:text-green-700 font-medium"
+  >
+    ← Back to Home
+  </Link>
+
+
+  <Link
+    to="/login"
+    className="block text-gray-600 hover:text-green-700"
+  >
+    Customer Login
+  </Link>
+
+</div>
 
       </div>
 

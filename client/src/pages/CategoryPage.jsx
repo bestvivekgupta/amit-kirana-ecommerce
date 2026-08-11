@@ -1,12 +1,26 @@
+import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
-import products from "../data/products";
+
 import ProductCard from "../components/ProductCard";
-import { getProductsByCategory } from "../services/productService";
+import API from "../services/api";
 
 const CategoryPage = () => {
   const { slug } = useParams();
 
-const filteredProducts = getProductsByCategory(slug);
+  const [products, setProducts] = useState([]);
+
+  const fetchProducts = async () => {
+    try {
+      const res = await API.get(`/products/category/${slug}`);
+      setProducts(res.data.data);
+    } catch (error) {
+      console.log(error);
+    }
+  };
+
+  useEffect(() => {
+    fetchProducts();
+  }, [slug]);
 
   return (
     <section className="max-w-7xl mx-auto px-4 py-8">
@@ -17,17 +31,19 @@ const filteredProducts = getProductsByCategory(slug);
 
       <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-5">
 
-        {filteredProducts.map((product) => (
+        {products.map((product) => (
+
           <ProductCard
-            key={product.id}
-            id={product.id}
-            image={product.image}
+            key={product._id}
+            id={product._id}
+            image={product.images?.[0]}
             name={product.name}
-            weight={product.weight}
+            weight={`${product.weight} ${product.unit}`}
             price={product.price}
             mrp={product.mrp}
             discount={product.discount}
           />
+
         ))}
 
       </div>

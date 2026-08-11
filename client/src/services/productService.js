@@ -1,25 +1,21 @@
-import products from "../data/products";
+import API from "./api";
 
-export const getAllProducts = () => {
-  return products;
-};
+// Get All Products
+export const getProducts = () =>
+  API.get("/products");
 
-export const getProductById = (id) => {
-  return products.find(
-    (product) => product.id === Number(id)
-  );
-};
+// Get Single Product
+export const getProductById = (id) =>
+  API.get(`/products/${id}`);
 
-export const getProductsByCategory = (category) => {
-  return products.filter(
-    (product) =>
-      product.category.toLowerCase() ===
-      category.toLowerCase()
-  );
-};
+// Create Product
+export const createProduct = (data) =>
+  API.post("/products", data);
 
-export const searchProducts = (query) => {
-  return products.filter((product) =>
-    product.name.toLowerCase().includes(query.toLowerCase())
-  );
-};
+// Update Product
+export const updateProduct = (id, data) =>
+  API.put(`/products/${id}`, data);
+
+// Delete Product
+export const deleteProduct = (id) =>
+  API.delete(`/products/${id}`);

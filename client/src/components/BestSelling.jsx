@@ -1,43 +1,164 @@
+import { useEffect, useState } from "react";
 import ProductCard from "./ProductCard";
-
-import Bread from "../assets/Slice-2_10.png";
-import Masala from "../assets/Slice-11.png";
-import { getAllProducts } from "../services/productService";
-
-const products = getAllProducts();
- 
+import { getProducts } from "../services/productService";
 
 const BestSelling = () => {
-    return (
-        <section className="max-w-7xl mx-auto px-4 py-8">
+  const [products, setProducts] = useState([]);
 
-            <div className="flex items-center justify-between mb-6">
-                <h2 className="text-2xl font-bold">
-                    Best Selling
-                </h2>
+  useEffect(() => {
+    fetchProducts();
+  }, []);
 
-                <button className="text-green-600 font-semibold hover:underline">
-                    View All
-                </button>
-            </div>
+  const fetchProducts = async () => {
+    try {
+      const res = await getProducts();
 
-            <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-5">
-                {products.map((product) => (
-                    <ProductCard
-                        id={product.id}
-                        key={product.id}
-                        image={product.image}
-                        name={product.name}
-                        weight={product.weight}
-                        price={product.price}
-                        mrp={product.mrp}
-                        discount={product.discount}
-                    />
-                ))}
-            </div>
+      setProducts(res.data.data);
+    } catch (error) {
+      console.log(error);
+    }
+  };
+ 
+ return (
 
-        </section>
-    );
+<section>
+
+
+{/* ================= DESKTOP ================= */}
+
+<div className="hidden md:block max-w-7xl mx-auto px-4 py-8">
+
+
+  <div className="flex items-center justify-between mb-6">
+
+    <h2 className="text-2xl font-bold">
+      Best Selling
+    </h2>
+
+
+     
+
+  </div>
+
+
+
+  <div className="flex gap-5 overflow-x-auto scrollbar-hide pb-3">
+
+
+    {
+      products.map((product)=>(
+
+
+        <div
+          key={product._id}
+          className="min-w-[220px]"
+        >
+
+          <ProductCard
+
+            id={product._id}
+
+            image={product.images?.[0]}
+
+            name={product.name}
+
+            weight={`${product.weight} ${product.unit}`}
+
+            price={product.price}
+
+            mrp={product.mrp}
+
+            discount={product.discount}
+
+          />
+
+        </div>
+
+
+      ))
+    }
+
+
+  </div>
+
+
+</div>
+
+
+
+
+
+{/* ================= MOBILE ================= */}
+
+
+<div className="md:hidden max-w-7xl mx-auto px-4 py-8">
+
+
+  <div className="flex items-center justify-between mb-4">
+
+
+    <h2 className="text-xl font-bold">
+      Best Selling
+    </h2>
+
+
+  </div>
+
+
+
+
+  <div className="flex gap-3 overflow-x-auto scrollbar-hide pb-3">
+
+
+    {
+      products.map((product)=>(
+
+
+        <div
+
+          key={product._id}
+
+          className="min-w-[160px]"
+
+        >
+
+
+          <ProductCard
+
+            id={product._id}
+
+            image={product.images?.[0]}
+
+            name={product.name}
+
+            weight={`${product.weight} ${product.unit}`}
+
+            price={product.price}
+
+            mrp={product.mrp}
+
+            discount={product.discount}
+
+          />
+
+
+        </div>
+
+
+      ))
+    }
+
+
+  </div>
+
+
+</div>
+
+
+
+</section>
+
+);
 };
 
 export default BestSelling;

@@ -1,6 +1,8 @@
+import dotenv from "dotenv";
+dotenv.config();
 import express from "express";
 import cors from "cors";
-import dotenv from "dotenv";
+
 
 import connectDB from "./config/db.js";
 
@@ -10,7 +12,10 @@ import productRoutes from "./routes/productRoutes.js";
 
 import authRoutes from "./routes/authRoutes.js";
 
-dotenv.config();
+import orderRoutes from "./routes/orderRoutes.js";
+import cartRoutes from "./routes/cartRoutes.js";
+import userRoutes from "./routes/userRoutes.js";
+
 
 connectDB();
 
@@ -24,6 +29,18 @@ app.use(express.json());
 app.use("/api/categories", categoryRoutes);
 app.use("/api/products", productRoutes);
 app.use("/api/auth", authRoutes);
+app.use("/api/orders", orderRoutes);
+app.use("/api/cart", cartRoutes);
+app.use(
+  "/api/users",
+  userRoutes
+);
+
+app.use(
+    "/api/users",
+    userRoutes
+);
+
 
 app.get("/", (req, res) => {
   res.json({

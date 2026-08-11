@@ -1,6 +1,7 @@
 import HeroBanner from "../components/HeroBanner";
 import CategorySection from "../components/CategorySection";
 import BestSelling from "../components/BestSelling";
+import TopTrending from "../components/TopTrending";
 
 const Home = () => {
   return (
@@ -17,6 +18,9 @@ const Home = () => {
 
       {/* Products */}
       <BestSelling />
+
+
+      <TopTrending />
 
     </div>
     </>

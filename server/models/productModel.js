@@ -43,13 +43,20 @@ const productSchema = new mongoose.Schema(
 
     // Product Details
     weight: {
-      type: Number,
-      default: 0,
+      type: String,
+      default: "",
     },
 
     unit: {
       type: String,
-      enum: ["g", "kg", "ml", "L", "pcs", "pack"],
+      enum: [
+        "gm",
+        "kg",
+        "ml",
+        "ltr",
+        "packet",
+        "piece",
+      ],
       default: "pcs",
     },
 
@@ -96,10 +103,15 @@ const productSchema = new mongoose.Schema(
       type: Boolean,
       default: false,
     },
+    isTrending: {
+      type: Boolean,
+      default: false,
+    },
 
     status: {
-      type: Boolean,
-      default: true,
+      type: String,
+      enum: ["Active", "Inactive"],
+      default: "Active",
     },
   },
   {

@@ -46,11 +46,7 @@ const Sidebar = () => {
       path: "/admin/customers",
       icon: <FiUsers />,
     },
-    {
-      name: "Coupons",
-      path: "/admin/coupons",
-      icon: <FiTag />,
-    },
+    
   ];
 
   return (

@@ -1,4 +1,5 @@
 import express from "express";
+import upload from "../middleware/upload.js";
 
 import {
   createProduct,
@@ -25,10 +26,18 @@ router.get("/", getProducts);
 router.get("/:id", getProductById);
 
 // Create Product
-router.post("/", createProduct);
+router.post(
+  "/",
+  upload.array("images", 5),
+  createProduct
+);
 
 // Update Product
-router.put("/:id", updateProduct);
+router.put(
+  "/:id",
+  upload.array("images", 5),
+  updateProduct
+);
 
 // Delete Product
 router.delete("/:id", deleteProduct);

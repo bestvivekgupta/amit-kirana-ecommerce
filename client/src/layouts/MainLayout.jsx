@@ -1,5 +1,9 @@
 import { Outlet } from "react-router-dom";
 import Navbar from "../components/Navbar";
+import Footer from "../components/Footer";
+// remove this
+import MobileBottomNav from "../components/MobileBottomNav";
+
 
 const MainLayout = () => {
     return (
@@ -12,9 +16,11 @@ const MainLayout = () => {
                 <Outlet />
             </main>
 
-            <footer>
-                {/* Footer */}
-            </footer>
+            {/* bootom nav fix */}
+
+            <MobileBottomNav />
+
+            <Footer />
         </div>
     );
 };

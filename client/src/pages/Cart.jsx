@@ -1,5 +1,6 @@
 import { FiMinus, FiPlus, FiTrash2 } from "react-icons/fi";
 import { useCart } from "../context/CartContext";
+import { useNavigate } from "react-router-dom";
 
 const Cart = () => {
   const {
@@ -24,6 +25,7 @@ const Cart = () => {
       </section>
     );
   }
+  const navigate = useNavigate();
 
   return (
     <section className="max-w-7xl mx-auto px-4 py-8">
@@ -39,7 +41,7 @@ const Cart = () => {
 
           {cartItems.map((item) => (
             <div
-              key={item.id}
+              key={item.product._id || item.product}
               className="bg-white rounded-2xl p-5 border flex gap-5"
             >
 
@@ -64,9 +66,8 @@ const Cart = () => {
                 </p>
 
                 <div className="flex items-center gap-3 mt-4">
-
                   <button
-                    onClick={() => decreaseQty(item.id)}
+                    onClick={() => decreaseQty(item.product._id || item.product)}
                     className="w-9 h-9 border rounded-lg flex items-center justify-center"
                   >
                     <FiMinus />
@@ -77,7 +78,7 @@ const Cart = () => {
                   </span>
 
                   <button
-                    onClick={() => increaseQty(item.id)}
+                    onClick={() => increaseQty(item.product._id || item.product)}
                     className="w-9 h-9 border rounded-lg flex items-center justify-center"
                   >
                     <FiPlus />
@@ -88,7 +89,7 @@ const Cart = () => {
               </div>
 
               <button
-                onClick={() => removeFromCart(item.id)}
+                onClick={() => removeFromCart(item.product._id || item.product)}
                 className="text-red-500"
               >
                 <FiTrash2 size={20} />
@@ -115,7 +116,26 @@ const Cart = () => {
               </span>
             </div>
 
-            <button className="w-full bg-green-600 hover:bg-green-700 text-white py-3 rounded-xl mt-8 font-semibold">
+            <button
+              onClick={() => {
+
+                const token = localStorage.getItem("token");
+
+
+                if (!token) {
+
+                  navigate("/login");
+
+                  return;
+
+                }
+
+
+                navigate("/checkout");
+
+              }}
+              className="w-full bg-green-600 text-white py-3 rounded-xl"
+            >
               Proceed to Checkout
             </button>
 

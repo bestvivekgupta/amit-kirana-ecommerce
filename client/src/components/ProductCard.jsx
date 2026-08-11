@@ -21,15 +21,20 @@ const ProductCard = ({
         decreaseQty,
     } = useCart();
 
-    const cartItem = cartItems.find(
-        (item) => item.id === id
-    );
+   const cartItem = cartItems.find(
+    (item) => {
 
+        const productId = item.product?._id || item.product;
+
+        return productId === id;
+
+    }
+);
     const quantity = cartItem ? cartItem.quantity : 0;
     return (
         <Link
             to={`/product/${id}`}
-            className="block bg-white rounded-2xl border border-gray-200 p-3 hover:shadow-lg transition-all duration-300"
+            className="block bg-white rounded-2xl border border-gray-200 p-2 hover:shadow-lg transition-all duration-300"
         >
 
             {/* Discount Badge */}
@@ -40,26 +45,26 @@ const ProductCard = ({
             )}
 
             {/* Product Image */}
-            <div className="flex justify-center my-3">
+            <div className="flex justify-center  ">
                 <img
                     src={image}
                     alt={name}
-                    className="w-36 h-36 object-contain"
+                    className=" h-28 sm:h-36 md:h-40 object-cover"
                 />
             </div>
 
             {/* Product Name */}
-            <h3 className="font-semibold text-gray-800 text-sm line-clamp-2">
+            <h3 className="font-semibold text-gray-800 text-sm h-10 px-2 py-1 overflow-hidden line-clamp-2">
                 {name}
             </h3>
 
             {/* Weight */}
-            <p className="text-gray-500 text-sm mt-1">
+            <p className="text-gray-500 text-sm px-2  mt-1">
                 {weight}
             </p>
 
             {/* Price */}
-            <div className="flex items-center gap-2 mt-3">
+            <div className="flex items-center gap-2  px-2 mt-1">
                 <span className="text-lg font-bold">
                     ₹{price}
                 </span>
@@ -72,7 +77,7 @@ const ProductCard = ({
             </div>
 
             {/* Add Button */}
-            <div className="mt-4">
+            <div className="mt-2">
 
                 {quantity === 0 ? (
 
@@ -101,7 +106,9 @@ const ProductCard = ({
                         <button
                             onClick={(e) => {
                                 e.preventDefault();
-                                decreaseQty(id);
+                                decreaseQty(
+                                    cartItem.product._id || cartItem.product
+                                );
                             }}
                             className="px-4 py-2"
                         >
@@ -115,7 +122,9 @@ const ProductCard = ({
                         <button
                             onClick={(e) => {
                                 e.preventDefault();
-                                increaseQty(id);
+                                increaseQty(
+                                    cartItem.product._id || cartItem.product
+                                );
                             }}
                             className="px-4 py-2"
                         >

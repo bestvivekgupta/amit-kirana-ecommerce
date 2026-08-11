@@ -14,14 +14,14 @@ function Deliverymin() {
                   <img
                     src={logo}
                     alt="Amit Kirana"
-                    className="h-12 w-auto"
+                   className="h-12 w-auto"
                   />
                 </Link>
       
                 {/* Delivery */}
                 <div className="hidden md:flex flex-col leading-tight cursor-pointer">
                   <span className="text-lg font-bold text-gray-900">
-                    ⚡ Delivery in 60 mins
+                    ⚡ Delivery in 180 mins
                   </span>
       
                   <button className="flex items-center gap-1 text-sm text-gray-600 hover:text-black transition">
