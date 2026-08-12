@@ -89,8 +89,8 @@ const MobileBottomNav = () => {
                     to="/customer/orders"
 
                     className={`flex flex-col items-center justify-center text-sm ${location.pathname === "/customer/orders"
-                            ? "text-green-600"
-                            : "text-gray-700"
+                        ? "text-green-600"
+                        : "text-gray-700"
                         }`}
 
                 >
@@ -118,8 +118,8 @@ const MobileBottomNav = () => {
                     to="/cart"
 
                     className={`flex flex-col items-center justify-center text-sm ${location.pathname === "/cart"
-                            ? "text-green-600"
-                            : "text-gray-700"
+                        ? "text-green-600"
+                        : "text-gray-700"
                         }`}
 
                 >
@@ -135,26 +135,28 @@ const MobileBottomNav = () => {
                         {
                             totalItems > 0 && (
 
-
                                 <span
-
-                                    className={`flex flex-col items-center justify-center text-sm ${location.pathname === "/customer/dashboard" ||
-                                            location.pathname === "/login"
-                                            ? "text-green-600"
-                                            : "text-gray-700"
-                                        }`}
-
+                                    className="
+            absolute
+            -top-2
+            -right-2
+            bg-red-500
+            text-white
+            text-xs
+            w-5
+            h-5
+            rounded-full
+            flex
+            items-center
+            justify-center
+            "
                                 >
-
                                     {totalItems}
-
 
                                 </span>
 
-
                             )
                         }
-
 
                     </div>
 
